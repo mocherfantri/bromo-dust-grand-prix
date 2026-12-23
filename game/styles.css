@@ -1,0 +1,29 @@
+/* Bromo Dust Grand Prix — full-window canvas, letterboxed to 16:9. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #241a38;
+}
+body {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 120% at 50% 30%, #4a2f52 0%, #241a38 62%, #150e26 100%);
+}
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  touch-action: none;
+  cursor: pointer;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.55);
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
